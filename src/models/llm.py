@@ -48,6 +48,7 @@ if __name__ == "__main__":
 def get_vision_model(models: list = 
                      [
                         "qwen2.5vl:3b"
+                        ,"qwen2.5vl:7b"
                     ]
                     ,temp: float = 0
 ):

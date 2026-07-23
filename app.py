@@ -44,4 +44,8 @@ print(
     f"Report saved: {filepath}"
 )"""
 
-print(load_image("data", verbose=True))
+image_descriptions = load_image("data")
+
+for image in range(len(image_descriptions)):
+    print(f'Description for image {image+1}:')
+    print(image_descriptions[image].page_content)

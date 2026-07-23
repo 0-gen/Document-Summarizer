@@ -1,6 +1,6 @@
 def get_image_prompt():
     prompt = """
-    Describe this image in detail.
+    Describe this image in detail, and in a human way where you are saying it to someone who is blind.
 
     Include:
     - Scene
