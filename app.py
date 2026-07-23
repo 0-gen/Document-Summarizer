@@ -6,12 +6,13 @@ from src.retrieval.retriever import (
     ,retrieve_documents
     ,format_documents
 )
-from src.generation.generator import (
+from src.output.report_generation import (
     generate_answer
     ,generate_report
     ,save_report
 )
-
+from src.ingestion.image_loader import load_image
+"""
 embeddings = get_embeddings()
 db = build_vectorstore(
     data_path="Agentic AI/data"
@@ -41,4 +42,6 @@ filepath = save_report(
 
 print(
     f"Report saved: {filepath}"
-)
+)"""
+
+print(load_image("data", verbose=True))

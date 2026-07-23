@@ -1,24 +1,10 @@
 from langchain_core.prompts import ChatPromptTemplate
 from pathlib import Path
 from datetime import datetime
+from src.prompts.prompts import get_report_prompt, get_rag_prompt
 
-RAG_PROMPT = """
-You are a document analysis assistant.
-
-Answer the question using ONLY the provided context.
-
-Context:
-
-{context}
-
-
-Question:
-
-{question}
-
-
-Answer:
-"""
+RAG_PROMPT = get_rag_prompt()
+REPORT_PROMPT = get_report_prompt()
 
 def generate_answer(
         llm
@@ -43,24 +29,6 @@ def generate_answer(
 
     return response.content
 
-REPORT_PROMPT = """
-You are a professional report writer.
-
-Using the context below, create a structured report.
-
-Include:
-
-1. Executive Summary
-2. Key Findings
-3. Risks
-4. Recommendations
-5. Conclusion
-
-
-Context:
-
-{context}
-"""
 
 def generate_report(
         llm

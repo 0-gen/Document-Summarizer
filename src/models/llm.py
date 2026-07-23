@@ -1,5 +1,7 @@
 from langchain.chat_models import init_chat_model
+from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
+
 def get_gemini_model(models: list = 
                      [
                         "gemini-3.5-flash"
@@ -42,3 +44,30 @@ if __name__ == "__main__":
     load_dotenv()
     test_response = test_gemini_model()
     print(test_response.text)'''
+
+def get_vision_model(models: list = 
+                     [
+                        "qwen2.5vl:3b"
+                    ]
+                    ,temp: float = 0
+):
+    errors = []
+    for model_name in models:
+        try:
+            model = ChatOllama(
+                model=model_name
+                ,temperature=temp
+                ,timeout=600
+            )
+            return model
+
+        except Exception as e:
+            print(f"{model_name} failed")
+            errors.append(
+                f"{model_name}: {str(e)}"
+            )
+
+    raise RuntimeError(
+        "No vision models available:\n"
+        + "\n".join(errors)
+    )
